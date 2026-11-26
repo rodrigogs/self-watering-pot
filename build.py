@@ -15,7 +15,12 @@ DOCS = Path(__file__).parent / "docs"
 
 def parts() -> dict[str, cq.Workplane]:
     """Every printable part, in print orientation."""
-    return {"pot": make_pot(), "saucer": make_saucer()}
+    from accessories import ACCESSORIES, to_print
+
+    built = {"pot": make_pot(), "saucer": make_saucer()}
+    for name, (make, orientation) in ACCESSORIES.items():
+        built[name] = to_print(make(), orientation)
+    return built
 
 
 def draw_section(pot: cq.Workplane, saucer: cq.Workplane, path: Path) -> None:
