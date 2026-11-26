@@ -145,3 +145,10 @@ stress-free bayonet lock, clearances, sockets). The printed model then changed:
 - the max-water step became a bead inside the saucer.
 
 The lock, the clearances and the reservoir did not change.
+
+## License
+
+Copyright (c) 2026 Rodrigo Gomes da Silva. The model, the code and the print files are licensed
+under [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+(`LICENSE`): you may share, remix and sell them, as long as you give credit and release your
+changes under the same license.
