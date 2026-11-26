@@ -29,6 +29,9 @@ def test_print_settings(tmp_path):
     assert (s["seam_position"], s["brim_type"], s["brim_width"]) == ("back", "outer_only", "5")
     assert s["enable_support"] == "0" and s["layer_height"] == "0.2"
     assert len(s) > 300
+    process_diff = s["different_settings_to_system"][0].split(";")
+    for key in ("wall_loops", "bottom_shell_layers", "seam_position", "brim_type"):
+        assert key in process_diff, key   # without this Bambu Studio resets the value on open
 
 
 def test_parts_on_a_plate_do_not_touch(tmp_path):

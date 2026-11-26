@@ -36,12 +36,31 @@ def resolve_profile(kind: str, name: str) -> dict:
     return base
 
 
+PROCESS_OVERRIDES = {
+    "wall_loops": "5",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "8",
+    "seam_position": "back",
+    "enable_support": "0",
+    "sparse_infill_density": "15%",
+    "brim_type": "outer_only",
+    "brim_width": "5",
+}
+
+
 def project_settings() -> dict:
-    """Full A1 profile plus the changes this pot needs."""
+    """Full A1 profile plus the changes this pot needs.
+
+    Bambu Studio keeps a changed value only when its key is listed in
+    `different_settings_to_system` ([process keys, filament keys, printer keys], each ';'-joined);
+    anything not listed is reset to the system preset when the project is opened.
+    """
     cfg = {}
     cfg.update(resolve_profile("machine", PRINTER))
-    cfg.update(resolve_profile("process", PROCESS))
+    process = resolve_profile("process", PROCESS)
+    cfg.update(process)
     cfg.update(resolve_profile("filament", FILAMENT))
+    changed = sorted(k for k, v in PROCESS_OVERRIDES.items() if process.get(k) != v)
     cfg.update({
         "from": "project", "name": "project_settings", "version": STUDIO_VERSION,
         "printer_settings_id": PRINTER,
@@ -53,15 +72,9 @@ def project_settings() -> dict:
         "filament_type": ["PLA"],
         "filament_ids": [cfg.get("filament_id", "GFL99")],
         "curr_bed_type": "Textured PEI Plate",
-        "wall_loops": "5",
-        "top_shell_layers": "5",
-        "bottom_shell_layers": "8",
-        "seam_position": "back",
-        "enable_support": "0",
-        "sparse_infill_density": "15%",
-        "brim_type": "outer_only",
-        "brim_width": "5",
+        "different_settings_to_system": [";".join(changed), "", ""],
     })
+    cfg.update(PROCESS_OVERRIDES)
     return cfg
 
 

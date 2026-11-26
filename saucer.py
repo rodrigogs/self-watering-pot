@@ -73,9 +73,16 @@ def _rib(a: float) -> cq.Workplane:
 def make_saucer() -> cq.Workplane:
     t = P.T_FLOOR
     body = revolve_profile(saucer_profile())
-    spout = _rounded_slot(P.SPOUT_W / 2 + P.SAUCER_WALL, _spout_end(), 0.0, t + P.H_RIM)
+    # square-ended spout body, so the lid's rails run straight to the end
+    half_out = P.SPOUT_W / 2 + P.SAUCER_WALL
+    y_end = _spout_end() + P.SPOUT_W / 2 + P.SAUCER_WALL
+    spout = cq.Workplane("XY").box(2 * half_out, y_end - POCKET_Y0, t + P.H_RIM, centered=False).translate(
+        (-half_out, POCKET_Y0, 0.0))
     body = body.union(spout.cut(cq.Workplane("XY").circle(P.R_SI).extrude(40)))
     body = body.cut(_pocket(t, t + 40.0))
+    from lid import spout_fittings
+
+    body = body.union(spout_fittings())
     for s in P.TAB_STARTS:
         body = body.union(arc_solid(tab_profile(), s, P.TAB_ARC))
         body = body.union(arc_solid(stop_profile(), s, P.STOP_ARC))
