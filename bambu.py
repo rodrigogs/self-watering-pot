@@ -48,6 +48,12 @@ PROCESS_OVERRIDES = {
 }
 
 
+FILAMENT_OVERRIDES = {              # owner's request, 2026-11-26: hotter bed for adhesion
+    "textured_plate_temp": ["75"],
+    "textured_plate_temp_initial_layer": ["75"],
+}
+
+
 def project_settings() -> dict:
     """Full A1 profile plus the changes this pot needs.
 
@@ -72,9 +78,10 @@ def project_settings() -> dict:
         "filament_type": ["PLA"],
         "filament_ids": [cfg.get("filament_id", "GFL99")],
         "curr_bed_type": "Textured PEI Plate",
-        "different_settings_to_system": [";".join(changed), "", ""],
+        "different_settings_to_system": [";".join(changed), ";".join(sorted(FILAMENT_OVERRIDES)), ""],
     })
     cfg.update(PROCESS_OVERRIDES)
+    cfg.update(FILAMENT_OVERRIDES)
     return cfg
 
 
