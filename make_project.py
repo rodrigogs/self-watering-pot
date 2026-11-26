@@ -90,6 +90,8 @@ def write_project(path: Path, title: str, plates: list[list[str]]) -> None:
 def main() -> None:
     write_project(OUT / "self-watering-pot.3mf", "Self-watering pot",
                   [["pot"], ["saucer"], ["fill_cap", "key_blank", "label_plate", "stake_holder", "tube_clip"]])
+    write_project(OUT / "self-watering-pot-one-plate.3mf", "Self-watering pot (one plate)",
+                  [["pot", "saucer", "fill_cap", "key_blank", "label_plate", "stake_holder", "tube_clip"]])
     write_project(OUT / "fit-coupons.3mf", "Self-watering pot: fit coupons",
                   [["coupon_pot_ring", "coupon_saucer_ring", "coupon_socket", "key_blank"]])
     print("written:", OUT / "self-watering-pot.3mf", OUT / "fit-coupons.3mf")
