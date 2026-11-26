@@ -48,6 +48,20 @@ def lug_profile() -> list[tuple[float, float]]:
     return [(r_root, lower_tip - (r_tip - r_root)), (r_tip, lower_tip), (r_tip, upper(r_tip)), (r_root, upper(r_root))]
 
 
+def flutes() -> cq.Workplane | None:
+    """Rods along the tapered outer wall, evenly spaced, standing FLUTE_PROUD proud of it."""
+    if P.FLUTES <= 0:
+        return None
+    z0, z1 = P.FLUTE_Z0, P.FLUTE_Z1
+    inset = P.FLUTE_PROUD - P.FLUTE_R
+    p0 = cq.Vector(P.r_out(z0) + inset, 0, z0)
+    axis = cq.Vector(P.r_out(z1) + inset, 0, z1) - p0
+    rod = cq.Solid.makeCylinder(P.FLUTE_R, axis.Length, p0, axis.normalized())
+    rods = [rod.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), P.FLUTE_START + i * 360.0 / P.FLUTES)
+            for i in range(P.FLUTES)]
+    return cq.Workplane("XY").add(cq.Compound.makeCompound(rods))
+
+
 WINDOW = [(-5.0, 0.0), (5.0, 0.0), (5.0, 13.0), (0.0, 18.0), (-5.0, 13.0)]
 
 
@@ -55,6 +69,9 @@ def make_pot() -> cq.Workplane:
     from accessories import socket_outline
 
     body = revolve_profile(pot_profile())
+    rods = flutes()
+    if rods is not None:
+        body = body.union(rods)
     for a in P.FOOT_SLOT_ANGLES:
         body = body.cut(radial_box(11.0, 15.0, 1.6, -0.5, 14.0, a))
     for a in P.WINDOW_ANGLES:

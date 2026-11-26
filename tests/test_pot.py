@@ -32,7 +32,7 @@ def test_profile_junctions():
 
 def test_pot_is_one_valid_solid(pot):
     assert one_solid(pot)
-    assert 49.0 < pot.val().Volume() / 1000 < 56.5
+    assert 49.0 < pot.val().Volume() / 1000 < 64.0
 
 
 def test_axisymmetric_body(pot): check(pot, AXISYMMETRIC)
@@ -52,3 +52,10 @@ def test_lug_follows_the_axial_clearance(monkeypatch, pot):
     assert has_material(pot, 31.6, 42.5, 22.7)
     monkeypatch.setattr(P, "CLEAR_AXIAL", 0.55)
     assert not has_material(pot_mod.make_pot(), 31.6, 42.5, 22.7)
+
+
+def test_flutes_stand_proud_of_the_wall(pot):
+    r = P.r_out(60.0)
+    assert has_material(pot, r + 0.6, P.FLUTE_START, 60.0)
+    assert not has_material(pot, r + 0.6, P.FLUTE_START + 5.0, 60.0)
+    assert not has_material(pot, r + 0.6, P.FLUTE_START, 30.0)   # nothing on the skirt

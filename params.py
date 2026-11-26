@@ -22,6 +22,15 @@ FOOT_FLOOR = 1.2
 EDGE_CHAMFER = 0.6
 SOIL_MARGIN = 8.0
 
+# Decorative flutes on the outer wall (FLUTES = 0 turns them off). Each flute is a rod lying on the
+# tapered wall, buried in the flange roof below and in the band chamfer above, so neither end overhangs.
+FLUTES = 36
+FLUTE_R = 1.2
+FLUTE_PROUD = 0.9
+FLUTE_Z0 = 34.0
+FLUTE_Z1 = 80.0
+FLUTE_START = 5.0
+
 # Saucer
 T_FLOOR = 1.6
 R_SI = 32.4
