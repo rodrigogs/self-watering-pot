@@ -12,6 +12,7 @@ six dovetail sockets for add-ons. Design and reasoning: `docs/2026-11-26-self-wa
 | File | What |
 |---|---|
 | `self-watering-pot.3mf` | Bambu Studio project, one plate per print: 1 pot, 2 saucer, 3 the four accessories |
+| `self-watering-pot-named.3mf` | the same, with an editable `NOME` on the saucer's front |
 | `fit-coupons.3mf` | lock rings and one rim socket with a key, to check the fit before the full print |
 | `*.step`, `*.stl` | every part on its own, in print orientation |
 
@@ -21,7 +22,18 @@ Size: 93.6 mm tall, 79.4 mm across the rim. About 178 mL of soil and 42 mL of wa
 
 Already set in the projects: A1 0.4 nozzle, `0.20mm Standard @BBL A1`, Generic PLA, 5 walls (the
 saucer wall prints solid), 5 top and 8 bottom layers (both floors solid), seam at the back, 5 mm
-outer brim, no supports, Textured PEI. The reasons are in `bambu.py`. Do not rotate the parts: every one is modelled in the
+outer brim, no supports, Textured PEI. The reasons are in `bambu.py`.
+
+Sliced in Studio 2.9.1 (times include the A1's preparation and timelapse moves):
+
+| Plate | Grams | Time |
+|---|---|---|
+| 1 pot | 52.1 | 2 h 08 |
+| 2 saucer (with `NOME`: 24.4 g) | about 24 | 54 min |
+| 3 four accessories | about 4 | 20 min |
+| fit coupons | 10.8 | 31 min |
+
+No support or floating-region warnings on any plate. Do not rotate the parts: every one is modelled in the
 orientation it prints without supports. PETG is the better choice for a saucer that stays wet for
 months; PLA works, check it with the water test below.
 
@@ -70,8 +82,10 @@ The name goes on the saucer, in Bambu Studio, so it stays editable:
    a bold sans font, the mode that wraps the surface.
 3. Place it on the front of the saucer, the side opposite the spout, halfway up.
 
-Whether the text is still editable after the project is saved and reopened has not been checked
-yet on Studio 2.9.1. If it is not, delete the text and add it again with the settings above.
+Checked on Studio 2.9.1: `self-watering-pot-named.3mf` reopens with the text still editable. In
+the object list, open Plate 2, saucer, select `text_shape`, press the Text tool and change the name.
+To add it from scratch, use View, Front first: with the saucer selected in that view the Text tool
+places the text on the front wall (dragging the text around in other views tends to orbit the camera).
 
 ## Accessories
 
