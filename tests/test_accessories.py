@@ -15,8 +15,6 @@ def test_each_accessory_fits_every_socket_and_is_held(pot):
         part = make()
         assert one_solid(part), name
         for a in P.SOCKET_ANGLES:
-            if a == P.FILL_DEG and name in ("stake_holder", "tube_clip"):
-                continue        # the fill channel occupies the inside of the back socket
             assert overlap_mm3(pot, moved(part, a, lift=0.02)) < 0.01, (name, a)
         assert overlap_mm3(pot, moved(part, 0, radial=1.0)) > 0.3, name
         assert overlap_mm3(pot, moved(part, 0, lift=12.0)) < 0.01, name

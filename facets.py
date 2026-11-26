@@ -32,3 +32,8 @@ def twisted_prism(z0: float, z1: float, offset: float = 0.0, z_shift: float = 0.
 
 def corner_radius(z_asm: float) -> float:
     return apothem(z_asm) / math.cos(math.pi / P.FACETS)
+
+
+def corner_angle(z_asm: float, k: int = 0) -> float:
+    turn = P.FACET_PHASE + P.FACET_TWIST * min(max(z_asm, 0.0), P.FACET_Z_STRAIGHT) / P.FACET_Z_STRAIGHT
+    return turn + (k + 0.5) * 360.0 / P.FACETS

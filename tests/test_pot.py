@@ -55,8 +55,15 @@ def test_lug_follows_the_axial_clearance(monkeypatch, pot):
 
 
 
-def test_fill_channel_runs_from_rim_to_reservoir(pot):
-    for z in (88.0, 60.0, 34.0):
-        assert not has_material(pot, 25.0, 90, z), z      # open bore, through the funnel
-    assert has_material(pot, 21.0, 90, 60.0)              # channel wall toward the soil
-    assert has_material(pot, 25.0, 270, 34.0)             # the funnel is intact elsewhere
+def test_fill_bore_is_hidden_in_a_corner(pot):
+    from geo import overlap_mm3, revolve_profile
+    for z in (91.0, 70.0, 50.0, 40.0, 34.0):
+        r, ang = pot_mod.fill_path(z)
+        assert not has_material(pot, r, ang, z), z                 # the bore is open from rim to reservoir
+    r, ang = pot_mod.fill_path(70.0)
+    assert has_material(pot, r, ang + 45.0, 70.0)                  # other corners are solid
+    pts = pot_mod.pot_profile()
+    soil = revolve_profile([(0.0, P.FOOT_FLOOR), pts[-2], pts[-3], pts[-4], (P.r_in(P.POT_H), P.POT_H), (0.0, P.POT_H)])
+    walls = pot.union(soil)                                        # pot with its soil space filled in
+    probe = revolve_profile([(0.0, 42.0), (P.r_in(42.0) - 0.2, 42.0), (P.r_in(91.0) - 0.2, 91.0), (0.0, 91.0)])
+    assert abs(overlap_mm3(walls, probe) - probe.val().Volume()) < 1.0   # the bore never breaks into the soil space

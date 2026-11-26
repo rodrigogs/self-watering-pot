@@ -42,10 +42,12 @@ R_REVOLVE_OUT = 44.0     # round stock radius before it is trimmed to the facets
 FACET_Z_STRAIGHT = 75.6  # above this assembly height the faces stop twisting, so sockets sit on flat faces
 WAIST_R = 34.9           # crest of the saucer rim: the round waist between the two faceted bodies
 
-# Fill channel inside the pot, at the back
-FILL_DEG = 90.0
-FILL_HALF = 6.0          # half width of the bore
-FILL_Y0 = 22.0           # bore's inner face, distance from the axis
+# Fill channel hidden inside one corner of the faceted body (the corner that ends at FILL_CORNER_DEG at the rim)
+FILL_R = 2.25            # bore radius
+FILL_FACE_WALL = 1.05    # plastic left between the bore and the two faces of the corner
+FILL_CORNER = 0          # which corner
+FILL_Z_BEND = 46.0       # below this pot height the bore leaves the corner and heads for the reservoir
+FILL_EXIT = (27.0, 33.0) # (radius, pot z) where it ends, under the funnel
 MAX_BEAD = 0.6           # bead inside the saucer that marks the maximum water level
 
 # Saucer

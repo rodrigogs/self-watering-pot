@@ -67,16 +67,38 @@ def flutes() -> cq.Workplane | None:
 WINDOW = [(-5.0, 0.0), (5.0, 0.0), (5.0, 13.0), (0.0, 18.0), (-5.0, 13.0)]
 
 
-def _fill_channel(cavity: cq.Workplane) -> tuple[cq.Workplane, cq.Workplane]:
-    """Wall and bore of the fill channel: a half tube on the inner wall, from the rim into the reservoir."""
-    top, h, y0, w = P.POT_H, P.FILL_HALF, P.FILL_Y0, P.WALL
-    wall = cq.Workplane("XY").box(2 * (h + w), 30.0, top - 25.0, centered=False).translate((-(h + w), y0 - w, 25.0))
-    inside = revolve_profile([(0.0, 19.0), (P.R_SKIRT - P.WALL, 19.0), (P.R_SKIRT - P.WALL, P.Z_SHOULDER),
-                              (P.r_in(top + 1.0), top + 1.0), (0.0, top + 1.0)])
-    bore = cq.Workplane("XY").box(2 * h, 30.0, top - 18.0, centered=False).translate((-h, y0, 19.0))
-    turn = P.FILL_DEG - 90.0
-    return (wall.intersect(cavity).rotate((0, 0, 0), (0, 0, 1), turn),
-            bore.intersect(inside).rotate((0, 0, 0), (0, 0, 1), turn))
+def fill_path(z: float) -> tuple[float, float]:
+    """(radius, angle) of the fill bore's centre at pot height z."""
+    from facets import apothem, corner_angle
+
+    zb = P.FILL_Z_BEND
+
+    def in_corner(zz):
+        return (apothem(zz + P.T_FLOOR) - P.FILL_R - P.FILL_FACE_WALL) / math.cos(math.pi / P.FACETS)
+
+    ang = corner_angle(z + P.T_FLOOR, P.FILL_CORNER)
+    if z >= zb:
+        return in_corner(z), ang
+    r_exit, z_exit = P.FILL_EXIT
+    f = (zb - z) / (zb - z_exit)
+    return in_corner(zb) + (r_exit - in_corner(zb)) * f, ang
+
+
+def _fill_bore() -> cq.Workplane:
+    top, z_exit = P.POT_H, P.FILL_EXIT[1]
+    n = int((top + 1.0 - (z_exit - 2.0)) / 1.5) + 1
+    wires = []
+    for i in range(n + 1):
+        z = (z_exit - 2.0) + (top + 1.0 - (z_exit - 2.0)) * i / n
+        r, ang = fill_path(min(z, top))
+        a = math.radians(ang)
+        wires.append(cq.Wire.makeCircle(P.FILL_R, cq.Vector(r * math.cos(a), r * math.sin(a), z), cq.Vector(0, 0, 1)))
+    bore = cq.Workplane("XY").add(cq.Solid.makeLoft(wires))
+    r, ang = fill_path(top)                      # small funnel at the mouth
+    a = math.radians(ang)
+    mouth = cq.Workplane("XY").add(cq.Solid.makeCone(P.FILL_R, P.FILL_R + 0.9, 2.0,
+                                                    cq.Vector(r * math.cos(a), r * math.sin(a), top - 1.9), cq.Vector(0, 0, 1)))
+    return bore.union(mouth)
 
 
 def make_pot() -> cq.Workplane:
@@ -109,11 +131,8 @@ def make_pot() -> cq.Workplane:
         body = body.cut(radial_box(22.0, 26.0, 1.5, 20.0, 45.0, a))
     for s in P.LUG_STARTS:
         body = body.union(arc_solid(lug_profile(), s, P.LUG_ARC))
-    top = P.POT_H
-    cavity = revolve_profile([(0.0, P.FOOT_FLOOR), pts[-2], pts[-3], pts[-4], (P.r_in(top), top), (0.0, top)])
-    wall, bore = _fill_channel(cavity)
-    body = body.union(wall).cut(bore)
     body = body.intersect(twisted_prism(-2.0, z1 + 2.0, 0.0, zs))
+    body = body.cut(_fill_bore())
     outline = socket_outline()
     for a in P.SOCKET_ANGLES:
         body = body.cut(prism_uv(outline, P.POT_H - P.SOCKET_LEN, P.POT_H + 1.0, a))
@@ -121,11 +140,10 @@ def make_pot() -> cq.Workplane:
 
 
 def make_fill_cap() -> cq.Workplane:
-    """Push-in cap for the fill channel, in the pot frame: a plug, a plate on the rim and a lip to lift it by."""
-    top, h, y0, c = P.POT_H, P.FILL_HALF, P.FILL_Y0, 0.25
-    inside = cq.Workplane("XY").circle(P.r_in(top - 4.0) - c).extrude(6.0).translate((0, 0, top - 4.0))
-    plug = cq.Workplane("XY").box(2 * (h - c), 30.0, 4.0, centered=False).translate((-(h - c), y0 + c, top - 4.0))
-    plate = cq.Workplane("XY").box(2 * (h + P.WALL), 30.0, 1.2, centered=False).translate((-(h + P.WALL), y0 - 6.0, top))
-    rim = cq.Workplane("XY").circle(P.R_RIM - 0.5).extrude(1.2).translate((0, 0, top))
-    cap = plug.intersect(inside).union(plate.intersect(rim))
-    return cap.rotate((0, 0, 0), (0, 0, 1), P.FILL_DEG - 90.0)
+    """Push-in plug for the fill bore, in the pot frame: a pin and a flat head."""
+    top = P.POT_H
+    r, ang = fill_path(top)
+    pin = cq.Workplane("XY").circle(P.FILL_R - 0.2).extrude(4.0).translate((0, 0, top - 4.0))
+    head = cq.Workplane("XY").circle(P.FILL_R + 1.2).extrude(1.2).translate((0, 0, top))
+    a = math.radians(ang)
+    return pin.union(head).translate((r * math.cos(a), r * math.sin(a), 0))
