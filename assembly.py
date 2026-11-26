@@ -24,6 +24,6 @@ def free_water_ml(pot: cq.Workplane, saucer: cq.Workplane, h: float | None = Non
 def soil_ml() -> float:
     pts = pot_profile()
     top = P.POT_H - P.SOIL_MARGIN
-    a17, a18, foot_floor = pts[19], pts[20], pts[21]
+    a17, a18, foot_floor = pts[-4], pts[-3], pts[-2]
     cavity = [(0.0, P.FOOT_FLOOR), foot_floor, a18, a17, (P.r_in(top), top), (0.0, top)]
     return revolve_profile(cavity).val().Volume() / 1000

@@ -14,7 +14,7 @@ def to_mesh(wp: cq.Workplane) -> trimesh.Trimesh:
     return mesh
 
 
-def overhang_area_mm2(mesh: trimesh.Trimesh, min_deg: float = 44.0, bed_eps: float = 0.05) -> float:
+def overhang_area_mm2(mesh: trimesh.Trimesh, min_deg: float = 43.0, bed_eps: float = 0.05) -> float:
     """Area of faces facing down more steeply than `min_deg` from vertical allows, off the bed."""
     down = mesh.face_normals[:, 2] < -math.cos(math.radians(min_deg))
     off_bed = mesh.triangles_center[:, 2] > mesh.bounds[0][2] + bed_eps

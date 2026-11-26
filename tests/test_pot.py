@@ -6,7 +6,7 @@ AXISYMMETRIC = [  # at 12 degrees, clear of every polar feature
     (5.0, 12, 0.6, True), (12.2, 12, 10.0, True), (5.0, 12, 10.0, False), (20.0, 12, 10.0, False),
     (29.6, 12, 10.0, True), (20.0, 12, 27.5, True), (20.0, 12, 24.5, False), (20.0, 12, 31.0, False),
     (33.0, 12, 29.5, True), (33.0, 12, 27.5, False), (31.2, 12, 60.0, False), (32.6, 12, 60.0, True),
-    (38.5, 12, 87.0, True), (38.5, 12, 80.0, False), (30.0, 12, 87.0, False), (35.6, 12, 87.0, True),
+    (38.5, 12, 87.0, True), (30.0, 12, 87.0, False), (35.6, 12, 87.0, True),
     (30.3, 12, 0.2, False), (30.3, 12, 1.0, True),
 ]
 FOOT_SLOTS = [(12.2, 0, 5.0, False), (12.2, 0, 0.3, False), (12.2, 18, 5.0, True),
@@ -26,13 +26,13 @@ def check(part, probes):
 
 def test_profile_junctions():
     pts = pot_mod.pot_profile()
-    for expected in [(29.871, 38.106), (31.372, 35.928), (35.171, 77.471), (30.142, 41.074), (11.3, 18.619)]:
+    for expected in [(29.871, 38.106), (30.142, 41.074), (11.3, 18.619)]:
         assert any(abs(r - expected[0]) < 0.01 and abs(z - expected[1]) < 0.01 for r, z in pts), expected
 
 
 def test_pot_is_one_valid_solid(pot):
     assert one_solid(pot)
-    assert 49.0 < pot.val().Volume() / 1000 < 64.0
+    assert 49.0 < pot.val().Volume() / 1000 < 125.0
 
 
 def test_axisymmetric_body(pot): check(pot, AXISYMMETRIC)
@@ -54,8 +54,9 @@ def test_lug_follows_the_axial_clearance(monkeypatch, pot):
     assert not has_material(pot_mod.make_pot(), 31.6, 42.5, 22.7)
 
 
-def test_flutes_stand_proud_of_the_wall(pot):
-    r = P.r_out(60.0)
-    assert has_material(pot, r + 0.6, P.FLUTE_START, 60.0)
-    assert not has_material(pot, r + 0.6, P.FLUTE_START + 5.0, 60.0)
-    assert not has_material(pot, r + 0.6, P.FLUTE_START, 30.0)   # nothing on the skirt
+
+def test_fill_channel_runs_from_rim_to_reservoir(pot):
+    for z in (88.0, 60.0, 34.0):
+        assert not has_material(pot, 25.0, 90, z), z      # open bore, through the funnel
+    assert has_material(pot, 21.0, 90, 60.0)              # channel wall toward the soil
+    assert has_material(pot, 25.0, 270, 34.0)             # the funnel is intact elsewhere

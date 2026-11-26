@@ -24,6 +24,6 @@ def test_lock_coupons_reproduce_the_lock(pot, saucer):
 def test_socket_coupon_takes_the_key(pot):
     coupon = make_socket_coupon(pot)
     assert one_solid(coupon) and overhang_area_mm2(to_mesh(coupon)) <= 1.0
-    key = at_socket(ACCESSORIES["key_blank"][0](), 30).translate((0, 0, -77.0))
+    key = at_socket(ACCESSORIES["key_blank"][0](), 0).translate((0, 0, -77.0))
     assert overlap_mm3(coupon, key) < 0.01
-    assert overlap_mm3(coupon, key.translate((0.866, 0.5, 0))) > 0.3
+    assert overlap_mm3(coupon, key.translate((1.0, 0, 0))) > 0.3

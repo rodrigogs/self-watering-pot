@@ -20,5 +20,5 @@ def make_bayonet_coupons(pot: cq.Workplane, saucer: cq.Workplane) -> tuple[cq.Wo
 
 
 def make_socket_coupon(pot: cq.Workplane) -> cq.Workplane:
-    wedge = arc_solid([(20.0, SOCKET_Z0), (45.0, SOCKET_Z0), (45.0, P.POT_H + 1), (20.0, P.POT_H + 1)], 0.0, 60.0)
+    wedge = arc_solid([(20.0, SOCKET_Z0), (45.0, SOCKET_Z0), (45.0, P.POT_H + 1), (20.0, P.POT_H + 1)], -30.0, 60.0)
     return pot.intersect(wedge).translate((0, 0, -SOCKET_Z0))

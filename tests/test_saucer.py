@@ -10,10 +10,6 @@ STOPS = [(31.5, 27.5, 23.6, True), (31.5, 35, 23.6, False), (31.5, 147.5, 23.6, 
 DETENTS = [(32.1, 57.7, 12.0, True), (32.1, 53, 12.0, False), (31.7, 57.7, 12.0, False), (32.1, 177.7, 12.0, True)]
 RIBS = [(31.5, 5, 11.6, True), (31.5, 10, 11.6, False), (31.5, 5, 21.6, False), (30.6, 5, 11.6, False),
         (31.5, 245, 11.6, True)]
-SPOUT = [(39.0, 90, 10.0, False), (39.0, 90, 0.8, True), (44.6, 90, 10.0, True),
-         (42.8, 90, 10.0, True),    # MAX ledge: material below the fill line
-         (42.8, 90, 22.0, False),   # and open above it
-         (39.19, 75.82, 10.0, True), (33.5, 90, 15.0, False)]
 
 
 def check(part, probes):
@@ -27,16 +23,14 @@ def test_tabs(saucer): check(saucer, TABS)
 def test_stops(saucer): check(saucer, STOPS)
 def test_detents(saucer): check(saucer, DETENTS)
 def test_centering_ribs(saucer): check(saucer, RIBS)
-def test_spout_and_max_ledge(saucer): check(saucer, SPOUT)
 
 
-def test_overfill_leaves_through_the_spout(saucer):
-    assert not has_material(saucer, 44.6, 90, 1.6 + 26.5)
-    assert has_material(saucer, 33.5, 15, 1.6 + 27.0)
+def test_max_level_bead(saucer):
+    assert has_material(saucer, 32.1, 15, 1.6 + 15.9) and not has_material(saucer, 32.1, 15, 1.6 + 14.0)
 
 
 def test_void_volume():
-    assert 54.0 < saucer_mod.saucer_void(P.Z_WATER).val().Volume() / 1000 < 56.5
+    assert 52.0 < saucer_mod.saucer_void(P.Z_WATER).val().Volume() / 1000 < 53.5
 
 
 def test_no_detent_when_bite_is_zero(monkeypatch):

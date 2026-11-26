@@ -39,6 +39,9 @@ months; PLA works, check it with the water test below.
 
 ## Print the coupons first
 
+Coupons printed on 2026-11-26 in natural PLA (with the default 2 walls): the lock dropped in, clicked
+and held, and the ring sizes were right. The clearances in `params.py` are confirmed as they are.
+
 Print `fit-coupons.3mf` (two rings, a rim section, a key). Drop the pot ring into the saucer ring,
 twist it clockwise seen from above until it clicks against the stop, then try to lift it. Slide the
 key into the socket. Change `params.py` according to what you feel, then rebuild:
