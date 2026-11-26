@@ -25,7 +25,8 @@ def test_print_settings(tmp_path):
     assert s["printer_settings_id"] == "Bambu Lab A1 0.4 nozzle"
     assert s["print_settings_id"] == "0.20mm Standard @BBL A1"
     assert s["filament_settings_id"] == ["Generic PLA @BBL A1"]
-    assert (s["wall_loops"], s["top_shell_layers"], s["bottom_shell_layers"]) == ("5", "5", "5")
+    assert (s["wall_loops"], s["top_shell_layers"], s["bottom_shell_layers"]) == ("5", "5", "8")
+    assert (s["seam_position"], s["brim_type"], s["brim_width"]) == ("back", "outer_only", "5")
     assert s["enable_support"] == "0" and s["layer_height"] == "0.2"
     assert len(s) > 300
 

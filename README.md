@@ -19,8 +19,9 @@ Size: 93.6 mm tall, 79.4 mm across the rim. About 178 mL of soil and 42 mL of wa
 
 ## Print settings
 
-Already set in the projects: A1 0.4 nozzle, `0.20mm Standard @BBL A1`, Generic PLA, 5 walls, 5 top
-and 5 bottom layers, no supports, Textured PEI. Do not rotate the parts: every one is modelled in the
+Already set in the projects: A1 0.4 nozzle, `0.20mm Standard @BBL A1`, Generic PLA, 5 walls (the
+saucer wall prints solid), 5 top and 8 bottom layers (both floors solid), seam at the back, 5 mm
+outer brim, no supports, Textured PEI. The reasons are in `bambu.py`. Do not rotate the parts: every one is modelled in the
 orientation it prints without supports. PETG is the better choice for a saucer that stays wet for
 months; PLA works, check it with the water test below.
 

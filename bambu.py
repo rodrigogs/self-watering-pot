@@ -3,9 +3,13 @@
 Settings start from the real profiles Bambu Studio installs: resolve_profile() flattens the
 `inherits` chain into the full set of keys. Only these are changed on top, for this pot:
 
-  wall_loops 5, top and bottom shell 5   watertight reservoir, solid 1.6 mm floor
-  enable_support 0                       every part is designed to print without supports
-  sparse_infill 15%, brim auto           Bambu defaults kept explicit
+  wall_loops 5             the 2.1 mm saucer wall is 5 lines: solid, no gaps for water to find
+  top_shell_layers 5       solid tops on tabs, lugs and keys
+  bottom_shell_layers 8    8 x 0.2 = the whole 1.6 saucer floor and 1.2 foot floor are solid
+  seam_position back       seams go to the back (spout side), away from the name on the front
+  brim outer_only 5 mm     the pot stands on six narrow skirt arcs and a ring, 92 mm tall
+  enable_support 0         every part is designed to print without supports
+  sparse_infill 15%        Bambu default kept explicit; the parts are almost all wall
 """
 import json
 import shutil
@@ -51,10 +55,12 @@ def project_settings() -> dict:
         "curr_bed_type": "Textured PEI Plate",
         "wall_loops": "5",
         "top_shell_layers": "5",
-        "bottom_shell_layers": "5",
+        "bottom_shell_layers": "8",
+        "seam_position": "back",
         "enable_support": "0",
         "sparse_infill_density": "15%",
-        "brim_type": "auto_brim",
+        "brim_type": "outer_only",
+        "brim_width": "5",
     })
     return cfg
 
