@@ -43,7 +43,7 @@ def draw_section(pot: cq.Workplane, saucer: cq.Workplane, path: Path) -> None:
     ax.axhline(P.T_FLOOR + P.Z_WATER, color="#2a9d8f", ls="--", lw=1)
     ax.text(-44, P.T_FLOOR + P.Z_WATER + 0.8, "max water", color="#2a9d8f", fontsize=8)
     ax.set_aspect("equal")
-    ax.set_xlabel("y (mm)  front (name) <- -> back (spout)")
+    ax.set_xlabel("y (mm)  front <- -> back (fill hole side)")
     ax.set_ylabel("z (mm)")
     ax.set_title("Section x = 0: pot locked in the saucer")
     fig.tight_layout()

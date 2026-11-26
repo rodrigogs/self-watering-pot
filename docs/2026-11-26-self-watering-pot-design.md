@@ -1,11 +1,12 @@
 # Self-watering pot with twist-lock reservoir and rim accessory sockets: design
 
-Status: draft for approval, 2026-11-26. Units are millimetres and degrees.
+Status: the original design, approved 2026-11-26. The printed model has since changed its outer form
+(see "What changed after this design" in the README); the lock, reservoir and socket reasoning below
+still holds. Units are millimetres and degrees.
 
 ## Intent
 
-Replace the downloaded "Fast simply flower pot" (MakerWorld, 70 mm profile, loaded in Bambu Studio as
-`~/Downloads/fast_flower_pot_70_mm_48min(2).3mf`) with an original, parametric two-part pot:
+Replace the downloaded "Fast simply flower pot" (MakerWorld, 70 mm profile) with an original, parametric two-part pot:
 
 - the pot and its saucer plug into each other and stay firmly attached;
 - the saucer is a water reservoir under the pot that keeps the soil moist after the water level has
@@ -34,7 +35,7 @@ is drawn from scratch and reuses no mesh.
 - A joint that stays stressed when closed loosens in PLA (creep). The lock must be stress-free when
   closed.
 - FDM fit numbers used here: 0.25 to 0.30 mm per side for sliding fits, 0.20 mm per side for the
-  accessory key. An earlier project on this printer (`~/cad/alexanderson-coil`) measured 0.20 mm per
+  accessory key. An earlier project on this printer measured 0.20 mm per
   face as the minimum that assembles, so no mating face here has less than that, measured normal to
   the face. Published bayonet and detent sizes for FDM were not found, so
   the lock is verified by a printed coupon before the full print.

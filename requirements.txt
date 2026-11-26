@@ -1,0 +1,10 @@
+# Tested with Python 3.11
+cadquery==2.8.0
+trimesh==5.0.0
+numpy
+scipy
+shapely
+matplotlib
+rtree
+networkx
+pytest
