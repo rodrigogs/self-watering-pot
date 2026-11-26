@@ -20,6 +20,10 @@ def parts() -> dict[str, cq.Workplane]:
     built = {"pot": make_pot(), "saucer": make_saucer()}
     for name, (make, orientation) in ACCESSORIES.items():
         built[name] = to_print(make(), orientation)
+    from coupons import make_bayonet_coupons, make_socket_coupon
+
+    built["coupon_pot_ring"], built["coupon_saucer_ring"] = make_bayonet_coupons(built["pot"], built["saucer"])
+    built["coupon_socket"] = make_socket_coupon(built["pot"])
     return built
 
 
